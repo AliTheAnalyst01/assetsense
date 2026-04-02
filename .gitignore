@@ -7,4 +7,42 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
+
+# ── MLflow ────────────────────────────────────────────────────────────────────
+# MLflow run artifacts and the local SQLite tracking database are generated
+# every time you run training. They are large, binary, and can be recreated.
+mlruns/
+mlflow.db
+
+# ── Dataset (NASA CMAPSS) ─────────────────────────────────────────────────────
+# Third-party data — users must download from NASA / Kaggle themselves.
+# Never commit raw dataset files: they are large and not yours to redistribute.
+data/raw/CMaps/*.txt
+data/raw/CMaps/*.pdf
+data/raw/CMaps/x.txt
+
+# ── Generated preprocessing outputs ──────────────────────────────────────────
+# These are produced by running: python src/data/preprocess.py
+# Committing them would lock a specific preprocessing run into the repo history.
+data/processed/
+
+# ── Generated model artefacts ─────────────────────────────────────────────────
+# Produced by training and evaluation — regenerate with:
+#   python src/models/trainer.py
+#   python src/models/evaluate.py
+models/best_vae_lstm.pth
+models/threshold.txt
+models/training_report.json
+
+# ── Generated EDA / notebook plots ───────────────────────────────────────────
+# Produced by notebooks/01_eda.ipynb — regenerate by re-running the notebook.
+data/*.png
+
+# ── OS / editor noise ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
