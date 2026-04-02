@@ -1,0 +1,30 @@
+data:
+  raw_path: "data/raw/CMaps"
+  processed_path: "data/processed"
+  sequence_length: 30
+  test_split: 0.2
+  rul_cap: 125
+  healthy_rul_threshold: 100
+  drop_sensors: ["s1", "s5", "s6", "s10", "s16", "s18", "s19"]
+  keep_sensors: ["s2","s3","s4","s7","s8","s9","s11","s12","s13","s14","s15","s17","s20","s21"]
+  
+model:
+  latent_dim: 16
+  hidden_dim: 64
+  lstm_layers: 2
+  dropout: 0.2
+
+training:
+  epochs: 100
+  batch_size: 256
+  learning_rate: 0.001
+  kl_weight: 0.5
+  patience: 15
+  kl_annealing_epochs: 20
+
+inference:
+  threshold_percentile: 95
+  health_levels:
+    healthy: [0.0, 0.3]
+    warning: [0.3, 0.7]
+    critical: [0.7, 1.0]

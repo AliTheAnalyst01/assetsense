@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Prometheus configuration for AssetSense
+#
+# scrape_interval: 15s — Prometheus polls /metrics on every target every 15s.
+#   Shorter intervals give finer time resolution but increase storage and CPU.
+#   15s is the standard production default for API monitoring.
+#
+# evaluation_interval: 15s — how often alerting rules are evaluated.
+#   Matches scrape_interval so alerts fire within one interval of a threshold
+#   being crossed.
+# ─────────────────────────────────────────────────────────────────────────────
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Target: AssetSense API
+  #
+  # "api:8000" works because Docker Compose puts all services on the same
+  # internal bridge network and resolves service names as hostnames.
+  # Prometheus running in the "prometheus" container can reach the "api"
+  # container at http://api:8000/metrics without any port exposure on the host.
+  #
+  # metrics_path: "/metrics" — the Prometheus text-format scrape endpoint
+  # defined in src/api/main.py using prometheus_client.
+  # ───────────────────────────────────────────────────────────────────────────
+  - job_name: "assetsense-api"
+    static_configs:
+      - targets: ["api:8000"]
+    metrics_path: "/metrics"

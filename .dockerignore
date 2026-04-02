@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .dockerignore — files excluded from the Docker build context
+#
+# When you run `docker build`, Docker sends everything in the project directory
+# to the Docker daemon as the "build context". Large or irrelevant files slow
+# down every build, even if they are never COPYed into the image.
+# This file tells Docker to exclude them upfront.
+#
+# Rule of thumb: if the Dockerfile doesn't COPY it, exclude it here.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Virtual environment — never copy into the image; dependencies are reinstalled
+# inside the container by uv sync
+.venv/
+
+# Python bytecode — platform-specific, regenerated automatically at runtime
+__pycache__/
+*.pyc
+*.pyo
+
+# Git metadata — not needed at runtime, adds ~MB to context
+.git/
+.gitignore
+
+# Notebooks — development tooling, not part of the production API
+notebooks/
+
+# Raw data — can be hundreds of MB; the container only needs scaler.pkl
+# (explicitly COPYed in the Dockerfile) not the full dataset
+data/raw/
+data/processed/train_sequences.npy
+data/processed/val_sequences.npy
+data/processed/val_ruls.npy
+data/processed/test_sequences.npy
+data/processed/test_rul.npy
+
+# MLflow experiment tracking — training artefacts not needed in production
+mlruns/
+mlflow.db
+
+# Jupyter notebook files — already covered by notebooks/ but be explicit
+*.ipynb
+*.ipynb_checkpoints
+
+# Tests — not needed inside the production container
+tests/
+
+# Model evaluation plots — static images, not loaded by the API
+models/evaluation_plots/
+
+# IDE and OS noise
+.vscode/
+.idea/
+*.DS_Store
